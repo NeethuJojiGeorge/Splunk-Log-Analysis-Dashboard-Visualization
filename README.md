@@ -13,17 +13,17 @@ Analyze Windows Application logs using **Splunk Enterprise** through search comm
 
 ---
 
-Purpose                                          |  Command                                                             
--------------------------------------------------+----------------------------------------------------------------------
-Retrieve all data from index                     |  index=eventsapp                                                     
-Retrieve only error events from last 24 hours    |  index=eventsapp error earliest=-24h latest=now                      
-View logs containing “info” entries              |  index=eventsapp sourcetype=csv info                                 
-Sort events by time (descending)                 |  index=eventsapp error | sort -time                                  
-Count events by source                           |  index=eventsapp | stats count by source                             
-Calculate total log events and bytes processed   |  index=eventsapp | stats count sum(bytes) as TotalBytes by sourcetype
-Count number of events by severity level         |  index=eventsapp | stats count by Level                              
-Group related log events (2‑second correlation)  |  index=eventsapp | transaction maxpause=2s                           
-Generate count of events per hour (line chart)   |  index=eventsapp sourcetype=csv | timechart span=1h count            
+| Purpose | Command |
+| :-- | :-- |
+| Retrieve all data from index | `index=eventsapp` |
+| Retrieve only error events from last 24 hours | ``index=eventsapp error earliest=-24h latest=now`` |
+| View logs containing “info” entries | ``index=eventsapp sourcetype=csv info`` |
+| Sort events by time (descending) | ``index=eventsapp error \| sort -time`` |
+| Count events by source | ``index=eventsapp \| stats count by source`` |
+| Calculate total log events and bytes processed | ``index=eventsapp \| stats count sum(bytes) as TotalBytes by sourcetype`` |
+| Count number of events by severity level | ``index=eventsapp \| stats count by Level`` |
+| Group related log events (2‑second correlation) | ``index=eventsapp \| transaction maxpause=2s`` |
+| Generate count of events per hour (line chart) | ``index=eventsapp sourcetype=csv \| timechart span=1h count`` |       
 
 ---
 
