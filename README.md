@@ -12,6 +12,7 @@ Analyze Windows Application logs using **Splunk Enterprise** through search comm
   - Added input and created **index = eventsapp**
 
 ---
+## 2. Splunk Commands Used
 
 | Purpose | Command |
 | :-- | :-- |
